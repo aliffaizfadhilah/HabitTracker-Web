@@ -11,6 +11,12 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
+            Route::get('/', fn () => response()->json(['status' => 'ok', 'app' => config('app.name', 'HabitTracker')]));
+            Route::get('/health', fn () => response()->json(['status' => 'ok']));
+            Route::get('/healthz', fn () => response()->json(['status' => 'ok']));
+            Route::get('/ready', fn () => response()->json(['status' => 'ok']));
+            Route::get('/api/health', fn () => response()->json(['status' => 'ok']));
+
             Route::middleware('api')
                 ->prefix('api/mobile')
                 ->group(base_path('routes/api_mobile.php'));
